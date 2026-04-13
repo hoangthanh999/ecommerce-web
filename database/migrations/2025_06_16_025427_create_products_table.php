@@ -1,0 +1,29 @@
+<?php
+
+use Illuminate\Database\Migrations\Migration;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
+
+return new class extends Migration
+{
+
+    public function up(): void
+    {
+        Schema::create('products', function (Blueprint $table) {
+            $table->id();
+            $table->string('proname', 100);
+            $table->integer('price');
+            $table->string('status');
+            $table->string('image', 500)->nullable();
+            $table->string('description', 300)->nullable();
+            $table->unsignedInteger('cateid');
+            $table->timestamps();
+            $table->foreign('cateid', 'categories_cateid_foreign')->references('cateid')->on('categories');
+        });
+    }
+
+    public function down(): void
+    {
+        Schema::dropIfExists('products');
+    }
+};
